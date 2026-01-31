@@ -1,29 +1,31 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <meta charset="UTF-8">
-    <title>Danh sách sản phẩm</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-<body>
-    <h1>Danh sách sản phẩm</h1>
+<body class="container mt-4">
 
-    <table border="1" cellpadding="8">
-        <tr>
-            <th>ID</th>
-            <th>Tên</th>
-            <th>Giá</th>
-        </tr>
+<h2>Danh sách sản phẩm</h2>
+<a href="?page=product-add" class="btn btn-primary mb-3">➕ Thêm mới</a>
 
-        <?php foreach ($products as $p): ?>
-            <tr>
-                <td><?= $p['id'] ?></td>
-                <td><?= $p['name'] ?></td>
-                <td><?= $p['price'] ?></td>
-            </tr>
-        <?php endforeach; ?>
-    </table>
+<table class="table table-bordered">
+<tr>
+    <th>ID</th><th>Tên</th><th>Giá</th><th>Hành động</th>
+</tr>
+<?php foreach ($products as $p): ?>
+<tr>
+    <td><?= $p['id'] ?></td>
+    <td><?= $p['name'] ?></td>
+    <td><?= number_format($p['price']) ?> đ</td>
+    <td>
+        <a href="?page=product-detail&id=<?= $p['id'] ?>" class="btn btn-info btn-sm">Xem</a>
+        <a href="?page=product-edit&id=<?= $p['id'] ?>" class="btn btn-warning btn-sm">Sửa</a>
+        <a href="?page=product-delete&id=<?= $p['id'] ?>" class="btn btn-danger btn-sm"
+           onclick="return confirm('Xóa?')">Xóa</a>
+    </td>
+</tr>
+<?php endforeach ?>
+</table>
 
-    <br>
-    <a href="index.php?page=home">← Quay về Home</a>
 </body>
 </html>

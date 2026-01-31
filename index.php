@@ -1,26 +1,18 @@
 <?php
 require 'vendor/autoload.php';
 
-use App\Controllers\HomeController;
 use App\Controllers\ProductController;
 
-$faker = Faker\Factory::create();
-
-echo "Tên: " . $faker->name . "<br>";
-echo "Email: " . $faker->email . "<br>";
-echo "Địa chỉ: " . $faker->address;
-
-$page = $_GET['page'] ?? 'home';
+$page = $_GET['page'] ?? 'product-list';
+$c = new ProductController();
 
 switch ($page) {
-    case 'home':
-        (new HomeController())->index();
-        break;
-
-    case 'products':
-        (new ProductController())->index();
-        break;
-
-    default:
-        echo "404 - Page Not Found";
+    case 'product-list': $c->index(); break;
+    case 'product-detail': $c->detail(); break;
+    case 'product-delete': $c->delete(); break;
+    case 'product-add': $c->create(); break;
+    case 'product-store': $c->store(); break;
+    case 'product-edit': $c->edit(); break;
+    case 'product-update': $c->update(); break;
+    default: echo "404";
 }
